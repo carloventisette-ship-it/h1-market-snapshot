@@ -44,7 +44,7 @@ function buildScan(history, latest) {
       throw new Error('History/latest mismatch for ' + symbol);
     }
     if (dataDate && dataDate !== last.date) {
-      throw new Error('40 stocks have inconsistent last completed sessions');
+      throw new Error('40 stocks have inconsistent last completed sessions: ' + JSON.stringify(Object.fromEntries(symbols.map(s => [s, latest.instruments[s]?.latestCompleted?.date ?? null]))));
     }
     dataDate = last.date;
     instruments[symbol] = {
