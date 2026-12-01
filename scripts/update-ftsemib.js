@@ -214,6 +214,15 @@ function romeNowIso() {
     ? JSON.parse(fs.readFileSync(HISTORY_FILE, "utf8"))
     : { instruments: {} };
   if (!history.instruments) history.instruments = {};
+  // Keep the operational history aligned with the current constituent catalog.
+  const active = new Map(INSTRUMENTS.map(x => [x.symbol, x.isin]));
+  for (const [symbol, entry] of Object.entries(history.instruments)) {
+    if (!active.has(symbol) || active.get(symbol) !== entry.isin) {
+      console.log("Removing obsolete operational history: " + symbol);
+      delete history.instruments[symbol];
+    }
+  }
+
 
   const output = {
     ok: true,
