@@ -1,7 +1,7 @@
 {
   "source": "Borsa Italiana FTSE MIB constituents",
-  "asOf": "2026-10-13",
-  "notes": "All 40 ISINs validated against Borsa Italiana official listings on 2026-10-13; isolated D1 bootstrap confirmed 80 completed candles for each. Production integration requires post-run check.",
+  "asOf": "2026-12-01",
+  "notes": "Composition updated to user-confirmed 40-stock list; Pirelli and Banca Generali pending production bootstrap validation. Other 38 entries retained.",
   "instruments": [
     {
       "name": "A2A",
@@ -136,10 +136,10 @@
       "status": "validated_official_listing_and_80_d1_bars"
     },
     {
-      "name": "Iveco Group",
-      "isin": "NL0015000LU4",
+      "name": "Pirelli",
+      "isin": "IT0005278236",
       "exchange": "XMIL",
-      "status": "validated_official_listing_and_80_d1_bars"
+      "status": "pending_d1_bootstrap_validation"
     },
     {
       "name": "Leonardo",
@@ -184,10 +184,10 @@
       "status": "validated_official_listing_and_80_d1_bars"
     },
     {
-      "name": "Recordati",
-      "isin": "IT0003828271",
+      "name": "Banca Generali",
+      "isin": "IT0001031084",
       "exchange": "XMIL",
-      "status": "validated_official_listing_and_80_d1_bars"
+      "status": "pending_d1_bootstrap_validation"
     },
     {
       "name": "Saipem",
