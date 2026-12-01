@@ -236,6 +236,23 @@ function romeNowIso() {
       const period = doFull ? "6M" : "1M";
       const got = await fetchHistory(cfg, period);
       got.bars = got.bars.filter(isCompletedBar);
+      // A wider request can recover a stale monthly response.
+      if (!doFull) {
+        const now = romeDateTime();
+        const d = new Date(now.slice(0,10) + "T12:00:00Z");
+        if (now.slice(11,16) < "18:30") d.setUTCDate(d.getUTCDate()-1);
+        while ([0,6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate()-1);
+        const expected = d.toISOString().slice(0,10);
+        const newest = bars => bars.reduce((v,b) => b.date > v ? b.date : v, "");
+        if (newest(got.bars) < expected) {
+          console.warn(cfg.symbol + ": monthly data stale (" + newest(got.bars) + "); trying 6M");
+          try {
+            const wider = await fetchHistory(cfg, "6M");
+            wider.bars = wider.bars.filter(isCompletedBar);
+            if (newest(wider.bars) >= newest(got.bars)) got.bars = mergeBars(got.bars, wider.bars);
+          } catch (e) { console.warn(cfg.symbol + ": wider request failed: " + e.message); }
+        }
+      }
 
       if (doFull && got.bars.length < BOOTSTRAP_BARS) {
         throw new Error(`Only ${got.bars.length} daily bars returned for ${cfg.symbol}; need at least ${BOOTSTRAP_BARS}`);
@@ -244,9 +261,12 @@ function romeNowIso() {
         throw new Error(`Only ${got.bars.length} daily bars returned for incremental ${cfg.symbol}`);
       }
 
+      // Merge the entire returned monthly window to repair missed sessions.
+      // Sort explicitly; never assume the provider returns chronological rows.
+      got.bars.sort((a,b) => a.timestamp - b.timestamp);
       const selected = doFull
         ? got.bars.slice(-BOOTSTRAP_BARS)
-        : got.bars.slice(-INCREMENTAL_BARS);
+        : got.bars;
 
       const merged = decorate(mergeBars(old, selected));
       if (!merged.length) throw new Error(`No completed bars stored for ${cfg.symbol}`);
