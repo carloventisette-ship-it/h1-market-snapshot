@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "generatedAtUtc": "2026-12-04T12:02:13.343Z",
-  "generatedAtEuropeRome": "2026-12-04 13:02:13",
+  "generatedAtUtc": "2026-12-04T13:02:12.566Z",
+  "generatedAtEuropeRome": "2026-12-04 14:02:12",
   "timeframe": "1h",
   "instruments": {
     "EURUSD": {
@@ -13,13 +13,28 @@
       "requestedMode": "incremental",
       "barsRequested": 2,
       "allowance": {
-        "remainingAllowance": 9818,
+        "remainingAllowance": 9808,
         "totalAllowance": 10000,
-        "allowanceExpiry": 540002
+        "allowanceExpiry": 536403
       },
-      "barsUsed": 1024,
+      "barsUsed": 1025,
       "currentOpenCandleExcluded": true,
       "latestCompleted": {
+        "timestamp": 1796385600000,
+        "open": 1.0805850000000001,
+        "high": 1.080765,
+        "low": 1.079945,
+        "close": 1.0802550000000002,
+        "volume": 2400,
+        "startUtc": "2026-12-04T12:00:00.000Z",
+        "endUtc": "2026-12-04T13:00:00.000Z",
+        "startEuropeRome": "2026-12-04 13:00:00",
+        "endEuropeRome": "2026-12-04 14:00:00",
+        "ema10": 1.08047744,
+        "sma20": 1.0809115,
+        "sma50": 1.0823696
+      },
+      "previousCompleted": {
         "timestamp": 1796382000000,
         "open": 1.079555,
         "high": 1.0808849999999999,
@@ -34,37 +49,7 @@
         "sma20": 1.080992,
         "sma50": 1.0824762
       },
-      "previousCompleted": {
-        "timestamp": 1796378400000,
-        "open": 1.0804749999999999,
-        "high": 1.0804749999999999,
-        "low": 1.078935,
-        "close": 1.079585,
-        "volume": 2660,
-        "startUtc": "2026-12-04T10:00:00.000Z",
-        "endUtc": "2026-12-04T11:00:00.000Z",
-        "startEuropeRome": "2026-12-04 11:00:00",
-        "endEuropeRome": "2026-12-04 12:00:00",
-        "ema10": 1.08051617,
-        "sma20": 1.08108775,
-        "sma50": 1.0825878
-      },
       "recentCompleted": [
-        {
-          "timestamp": 1796356800000,
-          "open": 1.081385,
-          "high": 1.0814650000000001,
-          "low": 1.0808149999999999,
-          "close": 1.081365,
-          "volume": 1396,
-          "startUtc": "2026-12-04T04:00:00.000Z",
-          "endUtc": "2026-12-04T05:00:00.000Z",
-          "startEuropeRome": "2026-12-04 05:00:00",
-          "endEuropeRome": "2026-12-04 06:00:00",
-          "ema10": 1.0813454,
-          "sma20": 1.08176075,
-          "sma50": 1.083282
-        },
         {
           "timestamp": 1796360400000,
           "open": 1.081345,
@@ -169,23 +154,38 @@
           "ema10": 1.08052687,
           "sma20": 1.080992,
           "sma50": 1.0824762
+        },
+        {
+          "timestamp": 1796385600000,
+          "open": 1.0805850000000001,
+          "high": 1.080765,
+          "low": 1.079945,
+          "close": 1.0802550000000002,
+          "volume": 2400,
+          "startUtc": "2026-12-04T12:00:00.000Z",
+          "endUtc": "2026-12-04T13:00:00.000Z",
+          "startEuropeRome": "2026-12-04 13:00:00",
+          "endEuropeRome": "2026-12-04 14:00:00",
+          "ema10": 1.08047744,
+          "sma20": 1.0809115,
+          "sma50": 1.0823696
         }
       ],
       "indicators": {
-        "ema10": 1.08052687,
-        "sma20": 1.080992,
-        "sma50": 1.0824762,
+        "ema10": 1.08047744,
+        "sma20": 1.0809115,
+        "sma50": 1.0823696,
         "previous": {
-          "ema10": 1.08051617,
-          "sma20": 1.08108775,
-          "sma50": 1.0825878
+          "ema10": 1.08052687,
+          "sma20": 1.080992,
+          "sma50": 1.0824762
         }
       },
       "freshness": {
-        "latestCandleClosedAtUtc": "2026-12-04T12:00:00.000Z",
-        "latestCandleClosedAtEuropeRome": "2026-12-04 13:00:00",
+        "latestCandleClosedAtUtc": "2026-12-04T13:00:00.000Z",
+        "latestCandleClosedAtEuropeRome": "2026-12-04 14:00:00",
         "minutesSinceLatestCandleClose": 2.2,
-        "expectedLatestCandleStartUtc": "2026-12-04T11:00:00.000Z",
+        "expectedLatestCandleStartUtc": "2026-12-04T12:00:00.000Z",
         "hasLatestExpectedClosedCandle": true
       }
     },
@@ -198,13 +198,28 @@
       "requestedMode": "incremental",
       "barsRequested": 2,
       "allowance": {
-        "remainingAllowance": 9816,
+        "remainingAllowance": 9806,
         "totalAllowance": 10000,
-        "allowanceExpiry": 540002
+        "allowanceExpiry": 536402
       },
-      "barsUsed": 968,
+      "barsUsed": 969,
       "currentOpenCandleExcluded": true,
       "latestCompleted": {
+        "timestamp": 1796385600000,
+        "open": 3656.21,
+        "high": 3658.11,
+        "low": 3643.42,
+        "close": 3649.35,
+        "volume": 13510,
+        "startUtc": "2026-12-04T12:00:00.000Z",
+        "endUtc": "2026-12-04T13:00:00.000Z",
+        "startEuropeRome": "2026-12-04 13:00:00",
+        "endEuropeRome": "2026-12-04 14:00:00",
+        "ema10": 3659.87775508,
+        "sma20": 3695.1695,
+        "sma50": 3682.437
+      },
+      "previousCompleted": {
         "timestamp": 1796382000000,
         "open": 3645.75,
         "high": 3658.825,
@@ -219,37 +234,7 @@
         "sma20": 3700.1825,
         "sma50": 3681.9392
       },
-      "previousCompleted": {
-        "timestamp": 1796378400000,
-        "open": 3640.6,
-        "high": 3646.74,
-        "low": 3635.5699999999997,
-        "close": 3645.7200000000003,
-        "volume": 11965,
-        "startUtc": "2026-12-04T10:00:00.000Z",
-        "endUtc": "2026-12-04T11:00:00.000Z",
-        "startEuropeRome": "2026-12-04 11:00:00",
-        "endEuropeRome": "2026-12-04 12:00:00",
-        "ema10": 3663.56109092,
-        "sma20": 3705.5125,
-        "sma50": 3681.0808
-      },
       "recentCompleted": [
-        {
-          "timestamp": 1796356800000,
-          "open": 3690.83,
-          "high": 3692.1549999999997,
-          "low": 3673.77,
-          "close": 3674,
-          "volume": 14320,
-          "startUtc": "2026-12-04T04:00:00.000Z",
-          "endUtc": "2026-12-04T05:00:00.000Z",
-          "startEuropeRome": "2026-12-04 05:00:00",
-          "endEuropeRome": "2026-12-04 06:00:00",
-          "ema10": 3714.23038492,
-          "sma20": 3729.5235,
-          "sma50": 3675.328
-        },
         {
           "timestamp": 1796360400000,
           "open": 3673.92,
@@ -354,23 +339,38 @@
           "ema10": 3662.21725621,
           "sma20": 3700.1825,
           "sma50": 3681.9392
+        },
+        {
+          "timestamp": 1796385600000,
+          "open": 3656.21,
+          "high": 3658.11,
+          "low": 3643.42,
+          "close": 3649.35,
+          "volume": 13510,
+          "startUtc": "2026-12-04T12:00:00.000Z",
+          "endUtc": "2026-12-04T13:00:00.000Z",
+          "startEuropeRome": "2026-12-04 13:00:00",
+          "endEuropeRome": "2026-12-04 14:00:00",
+          "ema10": 3659.87775508,
+          "sma20": 3695.1695,
+          "sma50": 3682.437
         }
       ],
       "indicators": {
-        "ema10": 3662.21725621,
-        "sma20": 3700.1825,
-        "sma50": 3681.9392,
+        "ema10": 3659.87775508,
+        "sma20": 3695.1695,
+        "sma50": 3682.437,
         "previous": {
-          "ema10": 3663.56109092,
-          "sma20": 3705.5125,
-          "sma50": 3681.0808
+          "ema10": 3662.21725621,
+          "sma20": 3700.1825,
+          "sma50": 3681.9392
         }
       },
       "freshness": {
-        "latestCandleClosedAtUtc": "2026-12-04T12:00:00.000Z",
-        "latestCandleClosedAtEuropeRome": "2026-12-04 13:00:00",
+        "latestCandleClosedAtUtc": "2026-12-04T13:00:00.000Z",
+        "latestCandleClosedAtEuropeRome": "2026-12-04 14:00:00",
         "minutesSinceLatestCandleClose": 2.2,
-        "expectedLatestCandleStartUtc": "2026-12-04T11:00:00.000Z",
+        "expectedLatestCandleStartUtc": "2026-12-04T12:00:00.000Z",
         "hasLatestExpectedClosedCandle": true
       }
     },
@@ -383,13 +383,28 @@
       "requestedMode": "incremental",
       "barsRequested": 2,
       "allowance": {
-        "remainingAllowance": 9814,
+        "remainingAllowance": 9804,
         "totalAllowance": 10000,
-        "allowanceExpiry": 540001
+        "allowanceExpiry": 536402
       },
-      "barsUsed": 977,
+      "barsUsed": 978,
       "currentOpenCandleExcluded": true,
       "latestCompleted": {
+        "timestamp": 1796385600000,
+        "open": 81.824,
+        "high": 81.915,
+        "low": 81.57950000000001,
+        "close": 81.915,
+        "volume": 6746,
+        "startUtc": "2026-12-04T12:00:00.000Z",
+        "endUtc": "2026-12-04T13:00:00.000Z",
+        "startEuropeRome": "2026-12-04 13:00:00",
+        "endEuropeRome": "2026-12-04 14:00:00",
+        "ema10": 82.62248014,
+        "sma20": 83.3697,
+        "sma50": 85.0618
+      },
+      "previousCompleted": {
         "timestamp": 1796382000000,
         "open": 82.167,
         "high": 82.348,
@@ -404,37 +419,7 @@
         "sma20": 83.5161,
         "sma50": 85.16232
       },
-      "previousCompleted": {
-        "timestamp": 1796378400000,
-        "open": 82.397,
-        "high": 82.48450000000001,
-        "low": 81.99600000000001,
-        "close": 82.17200000000001,
-        "volume": 6191,
-        "startUtc": "2026-12-04T10:00:00.000Z",
-        "endUtc": "2026-12-04T11:00:00.000Z",
-        "startEuropeRome": "2026-12-04 11:00:00",
-        "endEuropeRome": "2026-12-04 12:00:00",
-        "ema10": 82.99051971,
-        "sma20": 83.6346,
-        "sma50": 85.26334
-      },
       "recentCompleted": [
-        {
-          "timestamp": 1796356800000,
-          "open": 83.11200000000001,
-          "high": 83.15,
-          "low": 82.98,
-          "close": 83.042,
-          "volume": 1159,
-          "startUtc": "2026-12-04T04:00:00.000Z",
-          "endUtc": "2026-12-04T05:00:00.000Z",
-          "startEuropeRome": "2026-12-04 05:00:00",
-          "endEuropeRome": "2026-12-04 06:00:00",
-          "ema10": 83.67022162,
-          "sma20": 84.3266,
-          "sma50": 85.67694
-        },
         {
           "timestamp": 1796360400000,
           "open": 83.05,
@@ -539,23 +524,38 @@
           "ema10": 82.77969794,
           "sma20": 83.5161,
           "sma50": 85.16232
+        },
+        {
+          "timestamp": 1796385600000,
+          "open": 81.824,
+          "high": 81.915,
+          "low": 81.57950000000001,
+          "close": 81.915,
+          "volume": 6746,
+          "startUtc": "2026-12-04T12:00:00.000Z",
+          "endUtc": "2026-12-04T13:00:00.000Z",
+          "startEuropeRome": "2026-12-04 13:00:00",
+          "endEuropeRome": "2026-12-04 14:00:00",
+          "ema10": 82.62248014,
+          "sma20": 83.3697,
+          "sma50": 85.0618
         }
       ],
       "indicators": {
-        "ema10": 82.77969794,
-        "sma20": 83.5161,
-        "sma50": 85.16232,
+        "ema10": 82.62248014,
+        "sma20": 83.3697,
+        "sma50": 85.0618,
         "previous": {
-          "ema10": 82.99051971,
-          "sma20": 83.6346,
-          "sma50": 85.26334
+          "ema10": 82.77969794,
+          "sma20": 83.5161,
+          "sma50": 85.16232
         }
       },
       "freshness": {
-        "latestCandleClosedAtUtc": "2026-12-04T12:00:00.000Z",
-        "latestCandleClosedAtEuropeRome": "2026-12-04 13:00:00",
+        "latestCandleClosedAtUtc": "2026-12-04T13:00:00.000Z",
+        "latestCandleClosedAtEuropeRome": "2026-12-04 14:00:00",
         "minutesSinceLatestCandleClose": 2.2,
-        "expectedLatestCandleStartUtc": "2026-12-04T11:00:00.000Z",
+        "expectedLatestCandleStartUtc": "2026-12-04T12:00:00.000Z",
         "hasLatestExpectedClosedCandle": true
       }
     },
@@ -568,13 +568,28 @@
       "requestedMode": "incremental",
       "barsRequested": 2,
       "allowance": {
-        "remainingAllowance": 9812,
+        "remainingAllowance": 9802,
         "totalAllowance": 10000,
-        "allowanceExpiry": 540001
+        "allowanceExpiry": 536402
       },
-      "barsUsed": 723,
+      "barsUsed": 724,
       "currentOpenCandleExcluded": true,
       "latestCompleted": {
+        "timestamp": 1796385600000,
+        "open": 174.0655,
+        "high": 174.09550000000002,
+        "low": 173.9295,
+        "close": 173.9645,
+        "volume": 3431,
+        "startUtc": "2026-12-04T12:00:00.000Z",
+        "endUtc": "2026-12-04T13:00:00.000Z",
+        "startEuropeRome": "2026-12-04 13:00:00",
+        "endEuropeRome": "2026-12-04 14:00:00",
+        "ema10": 173.94205575,
+        "sma20": 173.929025,
+        "sma50": 174.09489
+      },
+      "previousCompleted": {
         "timestamp": 1796382000000,
         "open": 173.8995,
         "high": 174.087,
@@ -589,37 +604,7 @@
         "sma20": 173.932625,
         "sma50": 174.11951
       },
-      "previousCompleted": {
-        "timestamp": 1796378400000,
-        "open": 174.0285,
-        "high": 174.04149999999998,
-        "low": 173.7655,
-        "close": 173.8995,
-        "volume": 4089,
-        "startUtc": "2026-12-04T10:00:00.000Z",
-        "endUtc": "2026-12-04T11:00:00.000Z",
-        "startEuropeRome": "2026-12-04 11:00:00",
-        "endEuropeRome": "2026-12-04 12:00:00",
-        "ema10": 173.90786106,
-        "sma20": 173.928025,
-        "sma50": 174.14185
-      },
       "recentCompleted": [
-        {
-          "timestamp": 1796356800000,
-          "open": 173.8955,
-          "high": 173.945,
-          "low": 173.8615,
-          "close": 173.8875,
-          "volume": 3034,
-          "startUtc": "2026-12-04T04:00:00.000Z",
-          "endUtc": "2026-12-04T05:00:00.000Z",
-          "startEuropeRome": "2026-12-04 05:00:00",
-          "endEuropeRome": "2026-12-04 06:00:00",
-          "ema10": 173.9313938,
-          "sma20": 173.866475,
-          "sma50": 174.23275
-        },
         {
           "timestamp": 1796360400000,
           "open": 173.8895,
@@ -724,23 +709,38 @@
           "ema10": 173.93706814,
           "sma20": 173.932625,
           "sma50": 174.11951
+        },
+        {
+          "timestamp": 1796385600000,
+          "open": 174.0655,
+          "high": 174.09550000000002,
+          "low": 173.9295,
+          "close": 173.9645,
+          "volume": 3431,
+          "startUtc": "2026-12-04T12:00:00.000Z",
+          "endUtc": "2026-12-04T13:00:00.000Z",
+          "startEuropeRome": "2026-12-04 13:00:00",
+          "endEuropeRome": "2026-12-04 14:00:00",
+          "ema10": 173.94205575,
+          "sma20": 173.929025,
+          "sma50": 174.09489
         }
       ],
       "indicators": {
-        "ema10": 173.93706814,
-        "sma20": 173.932625,
-        "sma50": 174.11951,
+        "ema10": 173.94205575,
+        "sma20": 173.929025,
+        "sma50": 174.09489,
         "previous": {
-          "ema10": 173.90786106,
-          "sma20": 173.928025,
-          "sma50": 174.14185
+          "ema10": 173.93706814,
+          "sma20": 173.932625,
+          "sma50": 174.11951
         }
       },
       "freshness": {
-        "latestCandleClosedAtUtc": "2026-12-04T12:00:00.000Z",
-        "latestCandleClosedAtEuropeRome": "2026-12-04 13:00:00",
+        "latestCandleClosedAtUtc": "2026-12-04T13:00:00.000Z",
+        "latestCandleClosedAtEuropeRome": "2026-12-04 14:00:00",
         "minutesSinceLatestCandleClose": 2.2,
-        "expectedLatestCandleStartUtc": "2026-12-04T11:00:00.000Z",
+        "expectedLatestCandleStartUtc": "2026-12-04T12:00:00.000Z",
         "hasLatestExpectedClosedCandle": true
       }
     },
@@ -753,13 +753,28 @@
       "requestedMode": "incremental",
       "barsRequested": 2,
       "allowance": {
-        "remainingAllowance": 9810,
+        "remainingAllowance": 9800,
         "totalAllowance": 10000,
-        "allowanceExpiry": 540001
+        "allowanceExpiry": 536402
       },
-      "barsUsed": 723,
+      "barsUsed": 724,
       "currentOpenCandleExcluded": true,
       "latestCompleted": {
+        "timestamp": 1796385600000,
+        "open": 105.815,
+        "high": 105.886,
+        "low": 105.774,
+        "close": 105.85499999999999,
+        "volume": 3521,
+        "startUtc": "2026-12-04T12:00:00.000Z",
+        "endUtc": "2026-12-04T13:00:00.000Z",
+        "startEuropeRome": "2026-12-04 13:00:00",
+        "endEuropeRome": "2026-12-04 14:00:00",
+        "ema10": 105.91780792,
+        "sma20": 106.199425,
+        "sma50": 106.44775
+      },
+      "previousCompleted": {
         "timestamp": 1796382000000,
         "open": 105.703,
         "high": 105.824,
@@ -774,37 +789,7 @@
         "sma20": 106.234275,
         "sma50": 106.46971
       },
-      "previousCompleted": {
-        "timestamp": 1796378400000,
-        "open": 105.62700000000001,
-        "high": 105.703,
-        "low": 105.537,
-        "close": 105.702,
-        "volume": 4045,
-        "startUtc": "2026-12-04T10:00:00.000Z",
-        "endUtc": "2026-12-04T11:00:00.000Z",
-        "startEuropeRome": "2026-12-04 11:00:00",
-        "endEuropeRome": "2026-12-04 12:00:00",
-        "ema10": 105.95726862,
-        "sma20": 106.264,
-        "sma50": 106.49287
-      },
       "recentCompleted": [
-        {
-          "timestamp": 1796356800000,
-          "open": 106.237,
-          "high": 106.311,
-          "low": 106.17500000000001,
-          "close": 106.17699999999999,
-          "volume": 3376,
-          "startUtc": "2026-12-04T04:00:00.000Z",
-          "endUtc": "2026-12-04T05:00:00.000Z",
-          "startEuropeRome": "2026-12-04 05:00:00",
-          "endEuropeRome": "2026-12-04 06:00:00",
-          "ema10": 106.3903002,
-          "sma20": 106.389025,
-          "sma50": 106.59329
-        },
         {
           "timestamp": 1796360400000,
           "open": 106.18,
@@ -909,23 +894,38 @@
           "ema10": 105.93176523,
           "sma20": 106.234275,
           "sma50": 106.46971
+        },
+        {
+          "timestamp": 1796385600000,
+          "open": 105.815,
+          "high": 105.886,
+          "low": 105.774,
+          "close": 105.85499999999999,
+          "volume": 3521,
+          "startUtc": "2026-12-04T12:00:00.000Z",
+          "endUtc": "2026-12-04T13:00:00.000Z",
+          "startEuropeRome": "2026-12-04 13:00:00",
+          "endEuropeRome": "2026-12-04 14:00:00",
+          "ema10": 105.91780792,
+          "sma20": 106.199425,
+          "sma50": 106.44775
         }
       ],
       "indicators": {
-        "ema10": 105.93176523,
-        "sma20": 106.234275,
-        "sma50": 106.46971,
+        "ema10": 105.91780792,
+        "sma20": 106.199425,
+        "sma50": 106.44775,
         "previous": {
-          "ema10": 105.95726862,
-          "sma20": 106.264,
-          "sma50": 106.49287
+          "ema10": 105.93176523,
+          "sma20": 106.234275,
+          "sma50": 106.46971
         }
       },
       "freshness": {
-        "latestCandleClosedAtUtc": "2026-12-04T12:00:00.000Z",
-        "latestCandleClosedAtEuropeRome": "2026-12-04 13:00:00",
+        "latestCandleClosedAtUtc": "2026-12-04T13:00:00.000Z",
+        "latestCandleClosedAtEuropeRome": "2026-12-04 14:00:00",
         "minutesSinceLatestCandleClose": 2.2,
-        "expectedLatestCandleStartUtc": "2026-12-04T11:00:00.000Z",
+        "expectedLatestCandleStartUtc": "2026-12-04T12:00:00.000Z",
         "hasLatestExpectedClosedCandle": true
       }
     }
