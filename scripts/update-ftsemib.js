@@ -102,18 +102,37 @@ function attr(html, name) {
   return html.slice(i + 1, end);
 }
 
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
 async function fetchText(url, headers = {}) {
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try { return await fetchTextOnce(url, headers); }
+    catch (e) {
+      lastError = e;
+      if (e.retryable === false || attempt === 3) throw e;
+      console.warn(`Borsa Italiana request attempt ${attempt}/3 failed: ${e.message}; cause: ${e.cause?.code || e.cause?.message || "n/a"}`);
+      await sleep(1000 * 2 ** (attempt - 1));
+    }
+  }
+  throw lastError;
+}
+
+async function fetchTextOnce(url, headers = {}) {
   const res = await fetch(url, {
     headers: {
       "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/154 Safari/537.36",
       "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
       ...headers
     },
-    redirect: "follow"
+    redirect: "follow",
+    signal: AbortSignal.timeout(15000)
   });
   const text = await res.text();
   if (!res.ok) {
-    throw new Error(`Borsa Italiana HTTP ${res.status} for ${url}: ${text.slice(0, 220)}`);
+    const error = new Error(`Borsa Italiana HTTP ${res.status} for ${url}: ${text.slice(0, 220)}`);
+    error.retryable = [408, 425, 429].includes(res.status) || res.status >= 500;
+    throw error;
   }
   return { text, res };
 }
@@ -237,7 +256,19 @@ function romeNowIso() {
     expectedInstruments: INSTRUMENTS.length
   };
 
-  for (const cfg of INSTRUMENTS) {
+  // Freeze the target session for the entire run. Weekday rule is fail-closed
+  // on exchange holidays until a verified exchange calendar is integrated.
+  const now = romeDateTime();
+  const target = new Date(now.slice(0,10) + "T12:00:00Z");
+  if (now.slice(11,16) < "18:30") target.setUTCDate(target.getUTCDate()-1);
+  while ([0,6].includes(target.getUTCDay())) target.setUTCDate(target.getUTCDate()-1);
+  const expected = target.toISOString().slice(0,10);
+  console.log("Expected completed session: " + expected);
+  for (let pass = 1; pass <= 2; pass++) {
+    const pending = INSTRUMENTS.filter(cfg => !output.instruments[cfg.symbol]);
+    if (!pending.length) break;
+    if (pass === 2) { console.warn("Retrying failed symbols: " + pending.map(x => x.symbol).join(", ")); await sleep(5000); }
+    for (const cfg of pending) {
     try {
       const old = history.instruments[cfg.symbol]?.bars || [];
       const hasBase = old.length >= 50;
@@ -247,11 +278,6 @@ function romeNowIso() {
       got.bars = got.bars.filter(isCompletedBar);
       // A wider request can recover a stale monthly response.
       if (!doFull) {
-        const now = romeDateTime();
-        const d = new Date(now.slice(0,10) + "T12:00:00Z");
-        if (now.slice(11,16) < "18:30") d.setUTCDate(d.getUTCDate()-1);
-        while ([0,6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate()-1);
-        const expected = d.toISOString().slice(0,10);
         const newest = bars => bars.reduce((v,b) => b.date > v ? b.date : v, "");
         if (newest(got.bars) < expected) {
           console.warn(cfg.symbol + ": monthly data stale (" + newest(got.bars) + "); trying 6M");
@@ -279,6 +305,8 @@ function romeNowIso() {
 
       const merged = decorate(mergeBars(old, selected));
       if (!merged.length) throw new Error(`No completed bars stored for ${cfg.symbol}`);
+      if (merged.at(-1).date !== expected) throw new Error(`Stale or unexpected session for ${cfg.symbol}: ${merged.at(-1).date}; expected ${expected}`);
+      if (!merged.slice(-30).every(b => ["open","high","low","close","ema10","sma20","sma50"].every(k => Number.isFinite(b[k])) ) || merged.length < 30) throw new Error(`Incomplete OHLC/indicators for ${cfg.symbol}`);
       history.instruments[cfg.symbol] = {
         name: cfg.name,
         isin: cfg.isin,
@@ -305,14 +333,22 @@ function romeNowIso() {
           ? { ema10: latest.ema10, sma20: latest.sma20, sma50: latest.sma50 }
           : null
       };
+      delete output.errors[cfg.symbol];
     } catch (e) {
-      output.ok = false;
-      output.errors[cfg.symbol] = e instanceof Error ? e.message : String(e);
+      output.errors[cfg.symbol] = (e instanceof Error ? e.message : String(e)) + (e.cause ? `; cause: ${e.cause.code || e.cause.message}` : "");
+      console.warn(`${cfg.symbol} pass ${pass}: ${output.errors[cfg.symbol]}`);
+    }
     }
   }
 
   output.completedInstruments = Object.keys(output.instruments).length;
   output.failedInstruments = Object.keys(output.errors).length;
+  output.ok = output.completedInstruments === 40 && output.failedInstruments === 0;
+  if (!output.ok) {
+    console.error(JSON.stringify({expected, completed: output.completedInstruments, errors: output.errors}, null, 2));
+    process.exitCode = 1;
+    return;
+  }
   fs.writeFileSync(HISTORY_FILE, JSON.stringify(history, null, 2) + "\n");
   fs.writeFileSync(SNAPSHOT_FILE, JSON.stringify(output, null, 2) + "\n");
 
